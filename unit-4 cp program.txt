@@ -1,0 +1,167 @@
+Program 1a: Program to Write Data into a File
+#include <stdio.h>
+int main() {
+    FILE *fp;
+    fp = fopen("data.txt", "w");   // Opens file for writing (creates/overwrites)
+    if(fp == NULL) {
+        printf("File cannot be opened!\n");
+        return 1;
+    }
+    fprintf(fp, "Welcome to File Handling in C\n");
+    fprintf(fp, "This text is written to the file.\n");
+    fclose(fp);
+    printf("Data written successfully.\n");
+    return 0;
+}
+
+
+
+
+Program 1b: Program to Read Data from a File
+#include <stdio.h>
+int main() {
+    FILE *fp;
+    char ch;
+    fp = fopen("data.txt", "r");   // Opens file for reading
+    if(fp == NULL) {
+        printf("File not found!\n");
+        return 1;
+    }
+    while((ch = fgetc(fp)) != EOF)
+        putchar(ch);
+    fclose(fp);
+    return 0;
+}
+
+
+
+Program 1c: Program to Append Content to a File
+#include <stdio.h> 
+int main() { 
+    FILE *fp; 
+    fp = fopen("data.txt", "a");   // Opens file in append mode 
+    if(fp == NULL) { 
+        printf("File cannot be opened!\n"); 
+        return 1; 
+    } 
+    fprintf(fp, "This line is appended at the end.\n"); 
+    fclose(fp); 
+    printf("Data appended successfully.\n"); 
+    return 0; 
+}
+
+
+
+
+Program 1d: Using Input and Output Redirection in C Programs
+#include <stdio.h> 
+int main() { 
+    char name[50]; 
+    scanf("%s", name);      // Reads input normally 
+    printf("Name: %s\n", name);   // Prints output normally 
+    return 0; 
+}
+
+
+
+
+
+Program 2a: Program to Open a File and Close It Using fopen() and fclose()
+#include <stdio.h> 
+int main() { 
+    FILE *fp; 
+    fp = fopen("example.txt", "w");  // create or open file for writing 
+    if(fp == NULL) { 
+        printf("File opening failed!\n"); 
+        return 1; 
+    } 
+    printf("File opened successfully using fopen().\n"); 
+    fclose(fp); // closing the file 
+    printf("File closed successfully using fclose().\n"); 
+    return 0; 
+}
+
+
+
+
+Program 2b: Program to Write Characters to a File Using fputc()
+#include <stdio.h> 
+int main() { 
+    FILE *fp; 
+    fp = fopen("charfile.txt", "w"); 
+
+    if(fp == NULL) { 
+        printf("Unable to open file!\n"); 
+        return 1; 
+    } 
+    fputc('A', fp); 
+    fputc('\n', fp); 
+    fputc('B', fp); 
+    fclose(fp); 
+    printf("Characters written successfully.\n"); 
+    return 0; 
+}
+
+
+
+
+
+Program 2c: Program to Read Characters from a File Using fgetc()
+#include <stdio.h> 
+int main() { 
+    FILE *fp; 
+    char ch; 
+    fp = fopen("charfile.txt", "r"); 
+    if(fp == NULL) { 
+        printf("File not found!\n"); 
+        return 1; 
+    } 
+    printf("File Contents:\n"); 
+    while((ch = fgetc(fp)) != EOF) 
+        putchar(ch); 
+    fclose(fp); 
+    return 0; 
+}
+
+
+
+
+Program 3a: Program to Demonstrate 
+#include <stdio.h> 
+union Data { 
+    int i; 
+    float f; 
+    char ch; 
+}; 
+int main() { 
+    union Data d; 
+    d.i = 10; 
+    printf("d.i = %d\n", d.i); 
+    d.f = 5.75; 
+    printf("d.f = %.2f\n", d.f); 
+    d.ch = 'A'; 
+    printf("d.ch = %c\n", d.ch); 
+
+    // Notice previous values are overwritten 
+    printf("\nAfter all assignments:\n"); 
+    printf("d.i = %d (garbage)\n", d.i); 
+    printf("d.f = %.2f (garbage)\n", d.f); 
+    return 0; 
+}
+
+
+
+
+Program 3b: Program to Demonstrate Conditional Compilation
+#include <stdio.h> 
+#define DEBUG 
+int main() { 
+    int a = 10, b = 5, sum; 
+    sum = a + b; 
+#ifdef DEBUG 
+    printf("Debug: a = %d, b = %d\n", a, b); 
+#endif 
+    printf("Sum = %d\n", sum); 
+    return 0; 
+} 
+
